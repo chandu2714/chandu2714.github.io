@@ -379,7 +379,7 @@ footer{background:#0c162b;color:#aebbd1;padding:24px 0;text-align:center;font-si
 <a class="btn blue" href="https://github.com/chandu2714" target="_blank" rel="noopener">GitHub Profile ↗️</a>
 <a class="btn blue" href="https://www.linkedin.com/in/chandrakala-lingal/" target="_blank" rel="noopener">LinkedIn Profile ↗️</a>
 </div>
-<p class="note">Replace ADD_YOUR_EMAIL with your actual email address before publishing. Your phone number is visible publicly on this page.</p>
+<p class="note">Replace chandrakalalingala77@gmail.com with your actual email address before publishing. Your phone number is visible publicly on this page.</p>
 </div>
 </div>
 </div>
@@ -400,7 +400,7 @@ function showPage(name,updateHash=true){
   pages.forEach(p=>p.classList.toggle('active',p.id===name));
   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));
 
-  if(updateHash) history.pushState({page:name},'',#${name});
+  if(updateHash) history.pushState({page:name},'',' # ' + name);
 
   document.getElementById('navLinks').classList.remove('open');
   document.getElementById('menuBtn').setAttribute('aria-expanded','false');
