@@ -8,428 +8,96 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--navy:#101b33;--navy2:#1a3158;--blue:#4263eb;--teal:#35c8bd;--ink:#1c2940;--muted:#69768d;--bg:#f5f7fb;--line:#e5eaf2;--white:#fff;--shadow:0 14px 38px rgba(16,27,51,.08)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.navbar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font:800 1.2rem Manrope,sans-serif;color:var(--navy);white-space:nowrap}
-.brand span{color:var(--blue)}
-.navlinks{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.navlinks button{border:0;background:transparent;padding:9px 11px;border-radius:9px;font:700 .88rem 'DM Sans';color:#58657c;cursor:pointer}
-.navlinks button:hover,.navlinks button.active{background:#edf1ff;color:var(--blue)}
-.menu-btn{display:none;border:0;background:#edf1ff;border-radius:9px;padding:9px 12px;font-size:1.2rem;color:var(--navy)}
-.page{display:none;min-height:72vh}
-.page.active{display:block}
-.hero{background:radial-gradient(circle at 82% 12%,#294b83 0,transparent 32%),linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:82px 0 88px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.4fr .75fr;align-items:center;gap:65px}
-.eyebrow,.kicker{font-size:.76rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--teal)}
-h1,h2,h3{font-family:Manrope,Arial,sans-serif;line-height:1.2}
-h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:16px 0;letter-spacing:-2px}
-h1 span{color:#72e0d7}
-.hero-copy{font-size:1.06rem;color:#d5deef;max-width:650px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;font-weight:800;font-size:.9rem;border:1px solid transparent;cursor:pointer}
-.primary{background:var(--teal);color:#10203b}
-.outline{border-color:#8192b2;color:#fff;background:transparent}
-.blue{background:var(--blue);color:#fff}
-.photo-frame{justify-self:center;position:relative}
-.photo-frame:before{content:"";position:absolute;inset:-13px;border:1px solid #70ddd3;border-radius:28px;transform:rotate(5deg)}
-.profile-photo{display:block;width:min(315px,68vw);aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:22px;position:relative;box-shadow:0 24px 60px #07132977}
-.page-head{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:48px 0}
-.page-head h1{font-size:clamp(2rem,4vw,3.1rem);margin:7px 0}
-.page-head p{color:#d2dbee;margin:0;max-width:720px}
-.content{padding:56px 0 75px}
-.section-title{margin-bottom:25px}
-.section-title h2{font-size:2rem;color:var(--navy);margin:5px 0 8px}
-.section-title p{color:var(--muted);margin:0;max-width:740px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 9px;color:var(--navy)}
-.card p{color:var(--muted);margin:0}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.label{color:var(--blue);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.pill{background:#edf1ff;border:1px solid #dce4ff;color:#2d4bb0;border-radius:30px;padding:7px 12px;font-size:.84rem;font-weight:700}
-.tile{cursor:pointer;text-align:left;transition:.2s}
-.tile:hover{transform:translateY(-3px);border-color:#cbd6ff}
-.tile h3{margin:8px 0}
-.skill{border-top:4px solid var(--teal)}
-.timeline{border-left:2px solid #dbe3f2;margin-left:9px;padding-left:25px;display:grid;gap:20px}
-.timeline-item{position:relative}
-.timeline-item:before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;background:var(--teal);border:3px solid #e5f8f6;border-radius:50%}
-.project-no{width:42px;height:42px;border-radius:12px;background:#e8f8f6;color:#087e78;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
-.project ul{padding-left:20px;color:var(--muted)}
-.project li{margin:5px 0}
-.contact-panel{background:var(--navy);color:#fff;border-radius:20px;padding:28px}
-.contact-panel h2{margin-top:0;color:#fff}
-.contact-panel p{color:#d0daeb}
-.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.contact-item{background:#ffffff0d;border:1px solid #ffffff24;padding:14px;border-radius:12px;overflow-wrap:anywhere}
-.contact-item strong{display:block;font-size:.76rem;color:#86e4dc}
-.contact-item a,.contact-item span{font-size:.93rem;color:#fff}
-.note{font-size:.83rem;color:#77839a;margin-top:18px}
-.cta{margin-top:25px;padding:23px;border-radius:16px;background:#eaf8f6;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.cta h3{margin:0;color:var(--navy)}
-.cta p{margin:4px 0 0;color:var(--muted)}
-footer{background:#0c162b;color:#aebbd1;padding:24px 0;text-align:center;font-size:.86rem}
-@media(max-width:850px){
-.navlinks button{padding:8px;font-size:.8rem}
-.hero-grid{gap:35px}
-.grid3{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:680px){
-.navbar{min-height:67px}
-.menu-btn{display:block}
-.navlinks{display:none;position:absolute;left:0;right:0;top:67px;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}
-.navlinks.open{display:flex}
-.navlinks button{text-align:left;padding:11px 13px;font-size:.95rem}
-.hero{padding:55px 0}
-.hero-grid{grid-template-columns:1fr;gap:35px}
-.photo-frame{grid-row:1}
-.profile-photo{width:210px}
-.grid2,.grid3,.contact-grid{grid-template-columns:1fr}
-.content{padding:42px 0 58px}
-.page-head{padding:40px 0}
-.cta{align-items:flex-start;flex-direction:column}
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navbar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:800 1.2rem Manrope,sans-serif;color:var(--navy);white-space:nowrap}.brand span{color:var(--blue)}.navlinks{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.navlinks button{border:0;background:transparent;padding:9px 11px;border-radius:9px;font:700 .88rem 'DM Sans';color:#58657c;cursor:pointer}.navlinks button:hover,.navlinks button.active{background:#edf1ff;color:var(--blue)}.menu-btn{display:none;border:0;background:#edf1ff;border-radius:9px;padding:9px 12px;font-size:1.2rem;color:var(--navy);cursor:pointer}
+.page{display:none;min-height:72vh}.page.active{display:block}.hero{background:radial-gradient(circle at 82% 12%,#294b83 0,transparent 32%),linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:82px 0 88px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.4fr .75fr;align-items:center;gap:65px}.eyebrow,.kicker{font-size:.76rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--teal)}h1,h2,h3{font-family:Manrope,Arial,sans-serif;line-height:1.2}h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:16px 0;letter-spacing:-2px}h1 span{color:#72e0d7}.hero-copy{font-size:1.06rem;color:#d5deef;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;font-weight:800;font-size:.9rem;border:1px solid transparent;cursor:pointer}.primary{background:var(--teal);color:#10203b}.outline{border-color:#8192b2;color:#fff;background:transparent}.blue{background:var(--blue);color:#fff}.photo-frame{justify-self:center;position:relative}.photo-frame:before{content:"";position:absolute;inset:-13px;border:1px solid #70ddd3;border-radius:28px;transform:rotate(5deg)}.profile-photo{display:block;width:min(315px,68vw);aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:22px;position:relative;box-shadow:0 24px 60px #07132977;background:#fff}
+.page-head{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:48px 0}.page-head h1{font-size:clamp(2rem,4vw,3.1rem);margin:7px 0}.page-head p{color:#d2dbee;margin:0;max-width:720px}.content{padding:56px 0 75px}.section-title{margin-bottom:25px}.section-title h2{font-size:2rem;color:var(--navy);margin:5px 0 8px}.section-title p{color:var(--muted);margin:0;max-width:740px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:var(--shadow)}.card h3{margin:0 0 9px;color:var(--navy)}.card p{color:var(--muted);margin:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.label{color:var(--blue);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.pill{background:#edf1ff;border:1px solid #dce4ff;color:#2d4bb0;border-radius:30px;padding:7px 12px;font-size:.84rem;font-weight:700}.tile{cursor:pointer;text-align:left;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:#cbd6ff}.tile h3{margin:8px 0}.skill{border-top:4px solid var(--teal)}.timeline{border-left:2px solid #dbe3f2;margin-left:9px;padding-left:25px;display:grid;gap:20px}.timeline-item{position:relative}.timeline-item:before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;background:var(--teal);border:3px solid #e5f8f6;border-radius:50%}.project-no{width:42px;height:42px;border-radius:12px;background:#e8f8f6;color:#087e78;display:grid;place-items:center;font-weight:800;margin-bottom:14px}.project ul{padding-left:20px;color:var(--muted)}.project li{margin:5px 0}.contact-panel{background:var(--navy);color:#fff;border-radius:20px;padding:28px}.contact-panel h2{margin-top:0;color:#fff}.contact-panel p{color:#d0daeb}.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.contact-item{background:#ffffff0d;border:1px solid #ffffff24;padding:14px;border-radius:12px;overflow-wrap:anywhere}.contact-item strong{display:block;font-size:.76rem;color:#86e4dc}.contact-item a,.contact-item span{font-size:.93rem;color:#fff}.note{font-size:.83rem;color:#77839a;margin-top:18px}.cta{margin-top:25px;padding:23px;border-radius:16px;background:#eaf8f6;display:flex;align-items:center;justify-content:space-between;gap:18px}.cta h3{margin:0;color:var(--navy)}.cta p{margin:4px 0 0;color:var(--muted)}footer{background:#0c162b;color:#aebbd1;padding:24px 0;text-align:center;font-size:.86rem}
+@media(max-width:850px){.navlinks button{padding:8px;font-size:.8rem}.hero-grid{gap:35px}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.navbar{min-height:67px}.menu-btn{display:block}.navlinks{display:none;position:absolute;left:0;right:0;top:67px;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:left;padding:11px 13px;font-size:.95rem}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:35px}.photo-frame{grid-row:1}.profile-photo{width:210px}.grid2,.grid3,.contact-grid{grid-template-columns:1fr}.content{padding:42px 0 58px}.page-head{padding:40px 0}.cta{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="wrap navbar">
+<header><div class="wrap navbar">
 <a class="brand" href="#home" data-page="home">Chandrakala<span>.</span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="navlinks" id="navLinks" aria-label="Main navigation">
-<button data-page="home" class="active">Home</button>
-<button data-page="about">About</button>
-<button data-page="education">Education</button>
-<button data-page="skills">Skills</button>
-<button data-page="projects">Projects</button>
-<button data-page="achievements">Achievements</button>
-<button data-page="contact">Contact</button>
-</nav>
-</div>
-</header>
-
+<button data-page="home" class="active">Home</button><button data-page="about">About</button><button data-page="education">Education</button><button data-page="skills">Skills</button><button data-page="projects">Projects</button><button data-page="achievements">Achievements</button><button data-page="contact">Contact</button>
+</nav></div></header>
 <main>
-
-<!-- HOME PAGE -->
 <section class="page active" id="home">
-<div class="hero">
-<div class="wrap hero-grid">
-<div>
-<div class="eyebrow">Software Testing · Quality Assurance</div>
-<h1>Hello, I'm<br><span>Chandrakala Lingala</span></h1>
+<div class="hero"><div class="wrap hero-grid"><div>
+<div class="eyebrow">Software Testing · Quality Assurance</div><h1>Hello, I'm<br><span>Chandrakala Lingala</span></h1>
 <p class="hero-copy">MCA graduate (2026) aspiring to build a career in Software Testing. I have knowledge and practice exposure to Manual Testing, API Testing, Automation Testing with Playwright and TypeScript, and Database Testing.</p>
 <div class="actions">
-<button class="btn primary" data-go="projects">Explore My Projects</button>
-<button class="btn outline" data-go="contact">Contact Me</button>
-  <a href="resume.pdf" class="btn primary" download>
-  Download Resume ↓
-</a>
-</div>
-</div>
-<div class="photo-frame">
-<img class="profile-photo" src="assets/profile-photo.png" alt="Chandrakala Lingala professional profile photo">
-</div>
-</div>
-</div>
-
-<div class="content">
-<div class="wrap">
-<div class="section-title">
-<div class="kicker">Explore my portfolio</div>
-<h2>Discover My Profile</h2>
-<p>Select a section below to view the details. Each button opens its own portfolio page.</p>
-</div>
+<button class="btn primary" data-go="projects">Explore My Projects</button><button class="btn outline" data-go="contact">Contact Me</button>
+<a href="chandrakala.qa.pdf" class="btn primary" target="_blank" rel="noopener">View Resume ↗️</a>
+<a href="chandrakala.qa.pdf" class="btn outline" download="Chandrakala_Lingala_Resume.pdf">Download Resume ↓</a>
+</div></div>
+<div class="photo-frame"><img class="profile-photo" src="pic%20(1).jpeg" alt="Chandrakala Lingala professional profile photo"></div>
+</div></div>
+<div class="content"><div class="wrap"><div class="section-title"><div class="kicker">Explore my portfolio</div><h2>Discover My Profile</h2><p>Select a section below to view the details. Each button opens its own portfolio page.</p></div>
 <div class="grid3">
 <button class="card tile" data-go="about"><div class="label">01 · Profile</div><h3>About Me →</h3><p>Introduction and career objective.</p></button>
-<button class="card tile" data-go="education"><div class="label">02 · Academics</div><h3>Education →</h3><p>MCA qualification and passed-out year.</p></button>
+<button class="card tile" data-go="education"><div class="label">02 · Academics</div><h3>Education →</h3><p>MCA qualification and academic background.</p></button>
 <button class="card tile" data-go="skills"><div class="label">03 · Expertise</div><h3>Technical Skills →</h3><p>Manual, API, automation and database testing.</p></button>
 <button class="card tile" data-go="projects"><div class="label">04 · Work</div><h3>Projects →</h3><p>Academic project and e-commerce testing practice.</p></button>
 <button class="card tile" data-go="achievements"><div class="label">05 · Activities</div><h3>Achievements →</h3><p>College volunteering and community participation.</p></button>
 <button class="card tile" data-go="contact"><div class="label">06 · Connect</div><h3>Contact →</h3><p>Email, phone, GitHub and LinkedIn.</p></button>
-</div>
-</div>
-</div>
-</section>
-
-<!-- ABOUT PAGE -->
-<section class="page" id="about">
-<div class="page-head">
-<div class="wrap">
-<div class="eyebrow">Know me better</div>
-<h1>About Me</h1>
-<p>A short introduction, career objective and professional interests.</p>
-</div>
-</div>
-<div class="content">
-<div class="wrap grid2">
-<div class="card">
-<div class="label">Profile</div>
-<h2>Who I Am</h2>
-<p>I am Chandrakala Lingala, an MCA graduate (2026) interested in Software Testing and Quality Assurance. I have knowledge of Manual Testing, API Testing, Database Testing and Automation Testing using Playwright with TypeScript. I enjoy understanding requirements, preparing test scenarios and test cases, executing tests, identifying defects and contributing to software quality.</p>
-</div>
-<div class="card">
-<div class="label">Career Objective</div>
-<h2>My Career Goal</h2>
-<p>To begin my career as a Software Tester / QA Engineer, apply my testing fundamentals, contribute to product quality and continue developing my technical skills in a collaborative environment.</p>
-<div class="pills">
-<span class="pill">Quality-focused</span>
-<span class="pill">Quick learner</span>
-<span class="pill">Team collaboration</span>
-<span class="pill">Continuous learning</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- EDUCATION PAGE -->
-<section class="page" id="education">
-<div class="page-head">
-<div class="wrap">
-<div class="eyebrow">Academic background</div>
-<h1>Education</h1>
-<p>My educational qualifications and academic journey.</p>
-</div>
-</div>
-<div class="content">
-<div class="wrap">
-<div class="timeline">
-<div class="timeline-item card">
-<div class="label">Postgraduate · Passed out 2026</div>
-<h3>Master of Computer Applications (MCA)</h3>
-<p>Annamacharya Institute of Science and Technology</p>
-<p class="note">Graduation year: 2026</p>
-</div>
-<div class="timeline-item card">
-<div class="label">Intermediate</div>
-<h3>Intermediate (MPC)</h3>
-<p>Government Junior College, Tadipatri</p>
-</div>
-<div class="timeline-item card">
-<div class="label">School Education</div>
-<h3>10th Standard</h3>
-<p>ZPHS Ammalladinne</p>
-</div>
-</div>
-<p class="note">Add your exact Intermediate and 10th passing years and marks if you want them displayed.</p>
-</div>
-</div>
-</section>
-
-<!-- SKILLS PAGE -->
-<section class="page" id="skills">
-<div class="page-head">
-<div class="wrap">
-<div class="eyebrow">Technical toolkit</div>
-<h1>Technical Skills</h1>
-<p>Testing concepts, tools and technologies I have studied and practised.</p>
-</div>
-</div>
-<div class="content">
-<div class="wrap grid2">
-<div class="card skill">
-<h3>Manual Testing</h3>
-<p>Testing fundamentals and test documentation.</p>
-<div class="pills">
-<span class="pill">SDLC</span><span class="pill">STLC</span><span class="pill">Test Scenarios</span><span class="pill">Test Cases</span><span class="pill">Functional Testing</span><span class="pill">Smoke Testing</span><span class="pill">Regression Testing</span><span class="pill">Retesting</span><span class="pill">Bug Reporting</span><span class="pill">Defect Life Cycle</span>
-</div>
-</div>
-<div class="card skill">
-<h3>API Testing</h3>
-<p>REST API concepts and Postman.</p>
-<div class="pills">
-<span class="pill">REST API</span><span class="pill">Postman</span><span class="pill">GET</span><span class="pill">POST</span><span class="pill">PUT</span><span class="pill">PATCH</span><span class="pill">DELETE</span><span class="pill">Status Codes</span><span class="pill">JSON</span><span class="pill">Authentication</span><span class="pill">Authorization</span>
-</div>
-</div>
-<div class="card skill">
-<h3>Automation Testing</h3>
-<p>Playwright with TypeScript.</p>
-<div class="pills">
-<span class="pill">Playwright</span><span class="pill">TypeScript</span><span class="pill">Locators</span><span class="pill">Assertions</span><span class="pill">Page Object Model</span><span class="pill">Test Scripts</span><span class="pill">Data-Driven Testing</span>
-</div>
-</div>
-<div class="card skill">
-<h3>Database Testing</h3>
-<p>SQL and data validation.</p>
-<div class="pills">
-<span class="pill">SQL</span><span class="pill">Oracle Database</span><span class="pill">SELECT</span><span class="pill">INSERT</span><span class="pill">UPDATE</span><span class="pill">DELETE</span><span class="pill">Joins</span><span class="pill">Data Validation</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- PROJECTS PAGE -->
-<section class="page" id="projects">
-<div class="page-head">
-<div class="wrap">
-<div class="eyebrow">Selected work</div>
-<h1>My Projects</h1>
-<p>My MCA academic project and software testing practice project.</p>
-</div>
-</div>
-<div class="content">
-<div class="wrap grid2">
-<article class="card project">
-<div class="project-no">01</div>
-<div class="label">MCA Academic Project</div>
-<h3>Online Agricultural Workforce Management System</h3>
-<p>A web-based system designed to connect farmers with agricultural workers and vendors for workforce booking and management.</p>
-<ul>
-<li>Farmer registration and workforce requirement posting.</li>
-<li>Vendor service, availability and booking management.</li>
-<li>Booking details and administrative management.</li>
-</ul>
-<div class="pills">
-<span class="pill">Java</span><span class="pill">JSP</span><span class="pill">Oracle Database</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Bootstrap</span>
-</div>
-</article>
-<article class="card project">
-<div class="project-no">02</div>
-<div class="label">Testing Practice Project</div>
-<h3>E-commerce Application – Testing</h3>
-<p>A practice project to apply software testing concepts to common e-commerce user journeys.</p>
-<ul>
-<li>Prepare test scenarios and test cases for registration, login and product search.</li>
-<li>Validate cart, checkout and order workflows with positive and negative test cases.</li>
-<li>Practise functional testing, regression testing and defect reporting.</li>
-<li>Explore API checks and database validation where applicable.</li>
-</ul>
-<div class="pills">
-<span class="pill">Manual Testing</span><span class="pill">API Testing</span><span class="pill">Test Cases</span><span class="pill">Playwright</span>
-</div>
-<p class="note">Practice project description. Add a repository/demo link only after you publish your actual work.</p>
-</article>
-</div>
-</div>
-</section>
-
-<!-- ACHIEVEMENTS PAGE -->
-<section class="page" id="achievements">
-<div class="page-head">
-<div class="wrap">
-<div class="eyebrow">Beyond academics</div>
-<h1>Achievements & Activities</h1>
-<p>College and community participation.</p>
-</div>
-</div>
-<div class="content">
-<div class="wrap grid2">
-<div class="card">
-<div class="project-no">01</div>
-<div class="label">College Activity</div>
-<h3>Tech Fest Volunteer</h3>
-<p>Volunteered at the Annamacharya Institute of Science and Technology Tech Fest, supporting event activities and coordination.</p>
-</div>
-<div class="card">
-<div class="project-no">02</div>
-<div class="label">Community Awareness</div>
-<h3>Mosquito Awareness Campaign</h3>
-<p>Participated in the “Domalapai Dandayatra” mosquito awareness campaign.</p>
-</div>
-</div>
-<p class="note wrap">Add certificates, dates or awards here if you have supporting details.</p>
-</div>
-</section>
-
-<!-- CONTACT PAGE -->
-<section class="page" id="contact">
-<div class="page-head">
-<div class="wrap">
-<div class="eyebrow">Let's connect</div>
-<h1>Contact Me</h1>
-<p>Open to entry-level Software Tester / QA Engineer opportunities.</p>
-</div>
-</div>
-<div class="content">
-<div class="wrap grid2">
-<div class="contact-panel">
-<h2>Get in touch</h2>
-<p>Feel free to contact me for professional opportunities and connections.</p>
-<div class="contact-grid">
-<div class="contact-item">
-<strong>Phone</strong>
-<a href="tel:+916301688586">+91 63016 88586</a>
-</div>
-<div class="contact-item">
-<strong>Email</strong>
-<span>chandrakalalingala77@gmail.com</span>
-</div>
-<div class="contact-item">
-<strong>GitHub</strong>
-<a href="https://github.com/chandu2714" target="_blank" rel="noopener">github.com/chandu2714 ↗️</a>
-</div>
-<div class="contact-item">
-<strong>LinkedIn</strong>
-<a href="https://www.linkedin.com/in/chandrakala-lingal/" target="_blank" rel="noopener">linkedin.com/in/chandrakala-lingal ↗️</a>
-</div>
-</div>
-</div>
-<div class="card">
-<div class="label">Professional profiles</div>
-<h2>Connect Online</h2>
-<p>Visit my coding and professional networking profiles.</p>
-<div class="actions">
-<a class="btn blue" href="https://github.com/chandu2714" target="_blank" rel="noopener">GitHub Profile ↗️</a>
-<a class="btn blue" href="https://www.linkedin.com/in/chandrakala-lingal/" target="_blank" rel="noopener">LinkedIn Profile ↗️</a>
-
-</div>
-</div>
-</section>
+</div></div></div></section>
+<section class="page" id="about"><div class="page-head"><div class="wrap"><div class="eyebrow">Know me better</div><h1>About Me</h1><p>A short introduction, career objective and professional interests.</p></div></div><div class="content"><div class="wrap grid2">
+<div class="card"><div class="label">Profile</div><h2>Who I Am</h2><p>I am Chandrakala Lingala, an MCA graduate (2026) interested in Software Testing and Quality Assurance. I have knowledge of Manual Testing, API Testing, Database Testing and Automation Testing using Playwright with TypeScript. I enjoy understanding requirements, preparing test scenarios and test cases, executing tests, identifying defects and contributing to software quality.</p></div>
+<div class="card"><div class="label">Career Objective</div><h2>My Career Goal</h2><p>To begin my career as a Software Tester / QA Engineer, apply my testing fundamentals, contribute to product quality and continue developing my technical skills in a collaborative environment.</p><div class="pills"><span class="pill">Quality-focused</span><span class="pill">Quick learner</span><span class="pill">Team collaboration</span><span class="pill">Continuous learning</span></div></div>
+</div></div></section>
+<section class="page" id="education"><div class="page-head"><div class="wrap"><div class="eyebrow">Academic background</div><h1>Education</h1><p>My educational qualifications and academic journey.</p></div></div><div class="content"><div class="wrap"><div class="timeline">
+<div class="timeline-item card"><div class="label">Postgraduate · Passed out 2026</div><h3>Master of Computer Applications (MCA)</h3><p>Annamacharya Institute of Science and Technology</p><p class="note">Graduation year: 2026</p></div>
+<div class="timeline-item card"><div class="label">Intermediate</div><h3>Intermediate (MPC)</h3><p>Government Junior College, Tadipatri</p></div>
+<div class="timeline-item card"><div class="label">School Education</div><h3>10th Standard</h3><p>ZPHS Ammalladinne</p></div>
+</div><p class="note">Add your exact Intermediate and 10th passing years and marks if you want them displayed.</p></div></div></section>
+<section class="page" id="skills"><div class="page-head"><div class="wrap"><div class="eyebrow">Technical toolkit</div><h1>Technical Skills</h1><p>Testing concepts, tools and technologies I have studied and practised.</p></div></div><div class="content"><div class="wrap grid2">
+<div class="card skill"><h3>Manual Testing</h3><p>Testing fundamentals and test documentation.</p><div class="pills"><span class="pill">SDLC</span><span class="pill">STLC</span><span class="pill">Test Scenarios</span><span class="pill">Test Cases</span><span class="pill">Functional Testing</span><span class="pill">Smoke Testing</span><span class="pill">Regression Testing</span><span class="pill">Retesting</span><span class="pill">Bug Reporting</span><span class="pill">Defect Life Cycle</span></div></div>
+<div class="card skill"><h3>API Testing</h3><p>REST API concepts and Postman.</p><div class="pills"><span class="pill">REST API</span><span class="pill">Postman</span><span class="pill">GET</span><span class="pill">POST</span><span class="pill">PUT</span><span class="pill">PATCH</span><span class="pill">DELETE</span><span class="pill">Status Codes</span><span class="pill">JSON</span><span class="pill">Authentication</span><span class="pill">Authorization</span></div></div>
+<div class="card skill"><h3>Automation Testing</h3><p>Playwright with TypeScript.</p><div class="pills"><span class="pill">Playwright</span><span class="pill">TypeScript</span><span class="pill">Locators</span><span class="pill">Assertions</span><span class="pill">Page Object Model</span><span class="pill">Test Scripts</span><span class="pill">Data-Driven Testing</span></div></div>
+<div class="card skill"><h3>Database Testing</h3><p>SQL and data validation.</p><div class="pills"><span class="pill">SQL</span><span class="pill">Oracle Database</span><span class="pill">SELECT</span><span class="pill">INSERT</span><span class="pill">UPDATE</span><span class="pill">DELETE</span><span class="pill">Joins</span><span class="pill">Data Validation</span></div></div>
+</div></div></section>
+<section class="page" id="projects"><div class="page-head"><div class="wrap"><div class="eyebrow">Selected work</div><h1>My Projects</h1><p>My MCA academic project and software testing practice project.</p></div></div><div class="content"><div class="wrap grid2">
+<article class="card project"><div class="project-no">01</div><div class="label">MCA Academic Project</div><h3>Online Agricultural Workforce Management System</h3><p>A web-based system designed to connect farmers with agricultural workers and vendors for workforce booking and management.</p><ul><li>Farmer registration and workforce requirement posting.</li><li>Vendor service, availability and booking management.</li><li>Booking details and administrative management.</li></ul><div class="pills"><span class="pill">Java</span><span class="pill">JSP</span><span class="pill">Oracle Database</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Bootstrap</span></div></article>
+<article class="card project"><div class="project-no">02</div><div class="label">Testing Practice Project</div><h3>E-commerce Application – Testing</h3><p>A practice project to apply software testing concepts to common e-commerce user journeys.</p><ul><li>Prepare test scenarios and test cases for registration, login and product search.</li><li>Validate cart, checkout and order workflows with positive and negative test cases.</li><li>Practise functional testing, regression testing and defect reporting.</li><li>Explore API checks and database validation where applicable.</li></ul><div class="pills"><span class="pill">Manual Testing</span><span class="pill">API Testing</span><span class="pill">Test Cases</span><span class="pill">Playwright</span></div><p class="note">Practice project description. Add a repository/demo link only after you publish your actual work.</p></article>
+</div></div></section>
+<section class="page" id="achievements"><div class="page-head"><div class="wrap"><div class="eyebrow">Beyond academics</div><h1>Achievements & Activities</h1><p>College and community participation.</p></div></div><div class="content"><div class="wrap grid2">
+<div class="card"><div class="project-no">01</div><div class="label">College Activity</div><h3>Tech Fest Volunteer</h3><p>Volunteered at the Annamacharya Institute of Science and Technology Tech Fest, supporting event activities and coordination.</p></div>
+<div class="card"><div class="project-no">02</div><div class="label">Community Awareness</div><h3>Mosquito Awareness Campaign</h3><p>Participated in the “Domalapai Dandayatra” mosquito awareness campaign.</p></div>
+</div><p class="note wrap">Add certificates, dates or awards here if you have supporting details.</p></div></section>
+<section class="page" id="contact"><div class="page-head"><div class="wrap"><div class="eyebrow">Let's connect</div><h1>Contact Me</h1><p>Open to entry-level Software Tester / QA Engineer opportunities.</p></div></div><div class="content"><div class="wrap grid2">
+<div class="contact-panel"><h2>Get in touch</h2><p>Feel free to contact me for professional opportunities and connections.</p><div class="contact-grid">
+<div class="contact-item"><strong>Phone</strong><a href="tel:+916301688586">+91 63016 88586</a></div>
+<div class="contact-item"><strong>Email</strong><a href="mailto:chandrakalalingala77@gmail.com">chandrakalalingala77@gmail.com</a></div>
+<div class="contact-item"><strong>GitHub</strong><a href="https://github.com/chandu2714" target="_blank" rel="noopener">github.com/chandu2714 ↗️</a></div>
+<div class="contact-item"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/chandrakala-lingal/" target="_blank" rel="noopener">linkedin.com/in/chandrakala-lingal ↗️</a></div>
+</div></div>
+<div class="card"><div class="label">Professional profiles</div><h2>Connect Online</h2><p>Visit my coding and professional networking profiles.</p><div class="actions"><a class="btn blue" href="https://github.com/chandu2714" target="_blank" rel="noopener">GitHub Profile ↗️</a><a class="btn blue" href="https://www.linkedin.com/in/chandrakala-lingal/" target="_blank" rel="noopener">LinkedIn Profile ↗️</a><a class="btn blue" href="chandrakala.qa.pdf" target="_blank" rel="noopener">View Resume ↗️</a></div></div>
+</div></div></section>
 </main>
-
-<footer>
-<div class="wrap">© <span id="year"></span> Chandrakala Lingala · Software Testing Portfolio</div>
-</footer>
-
+<footer><div class="wrap">© <span id="year"></span> Chandrakala Lingala · Software Testing Portfolio</div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const navButtons=[...document.querySelectorAll('.navlinks button')];
-
 function showPage(name,updateHash=true){
   if(!document.getElementById(name)) name='home';
-
   pages.forEach(p=>p.classList.toggle('active',p.id===name));
   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));
-
-  if(updateHash) history.pushState({page:name},'',' # ' + name);
-
+  if(updateHash) history.pushState({page:name},'', '#'+name);
   document.getElementById('navLinks').classList.remove('open');
   document.getElementById('menuBtn').setAttribute('aria-expanded','false');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-
 navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-
-document.querySelectorAll('[data-go]').forEach(b=>
-  b.addEventListener('click',()=>showPage(b.dataset.go))
-);
-
-document.querySelectorAll('[data-page="home"]').forEach(b=>
-  b.addEventListener('click',e=>{
-    e.preventDefault();
-    showPage('home');
-  })
-);
-
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.querySelectorAll('a[data-page="home"]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPage('home');}));
 document.getElementById('menuBtn').addEventListener('click',()=>{
-  const nav=document.getElementById('navLinks');
-  nav.classList.toggle('open');
-  document.getElementById('menuBtn').setAttribute(
-    'aria-expanded',nav.classList.contains('open')?'true':'false'
-  );
+  const nav=document.getElementById('navLinks');nav.classList.toggle('open');
+  document.getElementById('menuBtn').setAttribute('aria-expanded',nav.classList.contains('open')?'true':'false');
 });
-
-window.addEventListener('popstate',()=>
-  showPage(location.hash.slice(1)||'home',false)
-);
-
+window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
 document.getElementById('year').textContent=new Date().getFullYear();
 showPage(location.hash.slice(1)||'home',false);
 </script>
